@@ -25,7 +25,7 @@ def _issue(**over) -> dict:
         "fields": {
             "status": {"name": "진행중"},
             "issuetype": {"name": "기능변경"},
-            "assignee": {"displayName": "강민성"},
+            "assignee": {"displayName": "nonasking"},
             "reporter": {"displayName": "김주열"},
             "created": "2026-08-01T09:00:00.000+0900",
             "updated": "2026-08-02T10:00:00.000+0900",
