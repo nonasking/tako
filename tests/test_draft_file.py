@@ -57,9 +57,9 @@ class RenderParseRoundTripTest(unittest.TestCase):
     def test_render_appends_assignee_label_comment(self) -> None:
         # accountId 만으로는 누군지 못 알아본다 — 라벨을 주석으로 병기, 값은 그대로
         text = render_draft(
-            {"issue_type": "기능변경", "summary": "s", "assignee": "ACC-1", "assignee_label": "강민성 (a@b.c)"}
+            {"issue_type": "기능변경", "summary": "s", "assignee": "ACC-1", "assignee_label": "nonasking (a@b.c)"}
         )
-        self.assertIn("# 강민성 (a@b.c)", text)
+        self.assertIn("# nonasking (a@b.c)", text)
         fields, _ = parse_draft(text)
         self.assertEqual(fields["assignee"], "ACC-1")
 
@@ -124,18 +124,18 @@ class PayloadFromDraftFieldsTest(unittest.TestCase):
     def test_same_assignee_keeps_resolution(self) -> None:
         from tako.cmd_new import _payload_from_draft_fields
 
-        prev = {"assignee": "5b1:acc", "assignee_label": "강민성 (a@b.c)", "issue_type": "기능변경"}
+        prev = {"assignee": "5b1:acc", "assignee_label": "nonasking (a@b.c)", "issue_type": "기능변경"}
         payload = _payload_from_draft_fields(
             {"summary": "s", "assignee": "5b1:acc"}, "본문", _cfg(), issue_type="기능변경", prev=prev
         )
         self.assertEqual(payload["assignee"], "5b1:acc")
-        self.assertEqual(payload["assignee_label"], "강민성 (a@b.c)")
+        self.assertEqual(payload["assignee_label"], "nonasking (a@b.c)")
         self.assertNotIn("assignee_pending", payload)
 
     def test_changed_assignee_goes_back_to_pending(self) -> None:
         from tako.cmd_new import _payload_from_draft_fields
 
-        prev = {"assignee": "5b1:acc", "assignee_label": "강민성", "issue_type": "기능변경"}
+        prev = {"assignee": "5b1:acc", "assignee_label": "nonasking", "issue_type": "기능변경"}
         payload = _payload_from_draft_fields(
             {"summary": "s", "assignee": "me"}, "본문", _cfg(), issue_type="기능변경", prev=prev
         )

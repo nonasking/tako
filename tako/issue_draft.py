@@ -64,7 +64,7 @@ class IssueDraft:
     parent_epic: str | None = None
     labels: tuple[str, ...] = ()
     assignee: str | None = None
-    # 미리보기·로그 전용 표시 문자열 ("강민성 (foo@bar.com)" 형태).
+    # 미리보기·로그 전용 표시 문자열 ("nonasking (foo@bar.com)" 형태).
     # 페이로드에는 안 들어감. assignee 가 accountId 라 사용자가 못 알아보는 문제 완화.
     assignee_label: str | None = None
     # 보고자. 미지정이면 Jira 가 인증 사용자를 자동으로 넣는다 — 그게 대부분의 정상 경로다.
@@ -219,5 +219,5 @@ def render_preview(draft: IssueDraft) -> str:
     lines.append("본문:")
     lines.extend(f"  {body_line}" for body_line in draft.description.splitlines() or [""])
     lines.append("-" * 60)
-    lines.append("이슈 유형은 생성 후 변경 불가.")
+    lines.append("이슈 유형은 생성 후 같은 계층 안에서만 변경 가능 (tako retype).")
     return "\n".join(lines)

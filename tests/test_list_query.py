@@ -152,7 +152,7 @@ class BuildJqlTest(unittest.TestCase):
 
     def test_reporter_rejects_korean_name(self) -> None:
         with self.assertRaises(QueryError) as cm:
-            build_jql(ListFilters(reporter="강민성"), default_project="WL")
+            build_jql(ListFilters(reporter="nonasking"), default_project="WL")
         self.assertIn("reporter 값 형식 미지원", str(cm.exception))
 
     def test_multiple_projects_use_in(self) -> None:
